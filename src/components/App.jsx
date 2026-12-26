@@ -438,9 +438,7 @@ export default function App() {
     title: "", description: "", clientId: "c1", assigneeId: "tm1", priority: "Medium", dueDate: addDays(3), status: "To Do",
   });
   const [docForm, setDocForm] = useState({ clientId: "c1", name: "" });
-  const [templateForm, setTemplateForm] = useState({ name: "", category: "General", timelineDays: 14, tasksText: "Send welcome email
-Kickoff call", docsText: "Signed Agreement
-Client Information Form" });
+  const [templateForm, setTemplateForm] = useState({ name: "", category: "General", timelineDays: 14, tasksText: "Send welcome email\nKickoff call", docsText: "Signed Agreement\nClient Information Form" });
 
   // Hydrate from localStorage
   useEffect(() => {
@@ -843,10 +841,8 @@ Client Information Form" });
       name: templateForm.name.trim(),
       category: templateForm.category,
       timelineDays: Number(templateForm.timelineDays) || 14,
-      tasks: templateForm.tasksText.split("
-").filter(Boolean).map((t) => ({ title: t.trim(), priority: "Medium" })),
-      documents: templateForm.docsText.split("
-").filter(Boolean).map((d) => d.trim()),
+      tasks: templateForm.tasksText.split("\n").filter(Boolean).map((t) => ({ title: t.trim(), priority: "Medium" })),
+      documents: templateForm.docsText.split("\n").filter(Boolean).map((d) => d.trim()),
     };
     setData((prev) => ({ ...prev, templates: [newTpl, ...prev.templates] }));
     setShowTemplateModal(false);
@@ -865,8 +861,7 @@ Client Information Form" });
       c.startDate,
       c.expectedDate,
     ]);
-    const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
-");
+    const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
